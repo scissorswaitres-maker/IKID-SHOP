@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Toko TopUp</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_history">Pesanan</string>
+    <string name="nav_promo">Promo</string>
+    <string name="nav_admin">Admin</string>
+    <string name="search_placeholder">Cari game, voucher, e-wallet...</string>
+    <string name="hero_badge">PROMO KILAT</string>
+    <string name="hero_title">Top-Up Instan\nHitungan Detik</string>
+    <string name="hero_subtitle">Diskon s.d. 15% pakai kode KILAT10</string>
+    <string name="hero_cta">Cek Promo</string>
+    <string name="flash_sale_title">Flash Sale</string>
+    <string name="catalog_title">Produk Populer</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_search_clear">Hapus pencarian</string>
+    <string name="cd_copy">Salin kode</string>
+    <string name="cd_delete">Hapus ID tersimpan</string>
+    <string name="cd_hero_banner">Banner promo Toko TopUp</string>
+    <string name="cd_app_logo">Logo Toko TopUp</string>
+    <string name="cd_qris">Kode QR pembayaran simulasi</string>
+    <string name="cd_proof_image">Bukti pengiriman dari admin</string>
+    <string name="sim_disclaimer">Mode Simulasi: Transaksi dan pembayaran pada aplikasi ini bersifat demo. Tidak ada saldo nyata yang dipotong.</string>
+    <string name="empty_history_title">Belum Ada Transaksi</string>
+    <string name="empty_history_desc">Mulai top-up game, pulsa, atau voucher favoritmu sekarang. Semua riwayat pesanan tersimpan otomatis di sini.</string>
+    <string name="empty_history_cta">Mulai Top-Up</string>
+    <string name="empty_saved_title">Belum Ada ID Tersimpan</string>
+    <string name="empty_saved_desc">Centang opsi simpan ID saat melakukan top-up agar pembelian berikutnya lebih cepat.</string>
+</resources>

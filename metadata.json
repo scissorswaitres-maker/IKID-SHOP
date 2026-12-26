@@ -1,0 +1,6 @@
+{
+  "name": "Toko TopUp",
+  "description": "Aplikasi Toko TopUp game (ML, FF, PUBG, Genshin, dll) lengkap dengan pemilihan nominal, pembayaran, cek status pesanan, dan panel Admin untuk terima pesanan, konfirmasi, kirim bukti, dan ubah nama toko.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
