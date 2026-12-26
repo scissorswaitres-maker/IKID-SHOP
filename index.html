@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IKID SHOP - Top Up Game</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: #0f172a; color: #e2e8f0; padding: 16px; }
+  .header { text-align: center; margin: 20px 0; }
+  .header h1 { color: #38bdf8; }
+  .card { background: #1e293b; padding: 18px; border-radius: 12px; margin-bottom: 16px; }
+  label { display: block; margin-top: 12px; margin-bottom: 6px; }
+  input, select {
+    width: 100%; padding: 12px; border-radius: 8px;
+    border: none; background: #0f172a; color: white;
+  }
+  button {
+    width: 100%; margin-top: 18px; padding: 14px;
+    background: #2563eb; color: white; border: none;
+    border-radius: 10px; font-weight: bold;
+  }
+  .game-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .game {
+    background: #0f172a; padding: 14px; border-radius: 10px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>⚡ IKID SHOP</h1>
+  <p>Top Up Cepat & Aman</p>
+</div>
+
+<div class="card">
+  <h3>Pilih Game</h3>
+  <div class="game-list">
+    <div class="game">Mobile Legends</div>
+    <div class="game">Free Fire</div>
+    <div class="game">PUBG Mobile</div>
+    <div class="game">Genshin Impact</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Data Akun</h3>
+  <label>User ID</label>
+  <input type="text" placeholder="Masukkan User ID">
+
+  <label>Server ID / Zone</label>
+  <input type="text" placeholder="Masukkan Server ID">
+
+  <label>Nominal</label>
+  <select>
+    <option>86 Diamonds - Rp 20.000</option>
+    <option>172 Diamonds - Rp 40.000</option>
+    <option>257 Diamonds - Rp 60.000</option>
+  </select>
+
+  <label>Metode Pembayaran</label>
+  <select>
+    <option>QRIS</option>
+    <option>DANA</option>
+    <option>OVO</option>
+    <option>Transfer Bank</option>
+  </select>
+
+  <button>Buat Pesanan</button>
+</div>
+
+<div class="card">
+  <h3>Cek Pesanan</h3>
+  <label>Nomor Pesanan</label>
+  <input type="text" placeholder="Contoh: TRX-0001">
+  <button>Cek Status</button>
+</div>
+
+</body>
+</html>
+
