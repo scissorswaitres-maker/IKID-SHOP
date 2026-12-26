@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animasi - IKID SHOP</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+body {
+  background:#07111f;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+h1 { color:#38bdf8; margin-bottom:16px; }
+.box {
+  width:100%;
+  max-width:420px;
+  background:#0f1b2d;
+  border:1px solid #1e293b;
+  border-radius:24px;
+  padding:20px;
+  text-align:center;
+}
+.anim {
+  width:100%;
+  height:260px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#1d4ed8,#0f172a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+  animation: jalan 2s infinite ease-in-out;
+}
+@keyframes jalan {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-18px); }
+}
+a {
+  display:inline-block;
+  margin-top:18px;
+  background:#38bdf8;
+  color:#07111f;
+  padding:12px 20px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>Halaman Animasi</h1>
+
+<div class="box">
+  <div class="anim">⚔️</div>
+  <p style="margin-top:14px;color:#cbd5e1;">Ini halaman animasi baru</p>
+  <a href="index.html">Kembali ke IKID SHOP</a>
+</div>
+
+</body>
+</html>
