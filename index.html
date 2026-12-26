@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IKID STORE - Top Up Termurah</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#0b1430;color:#fff;padding-bottom:40px}
+header{
+background:#0b1b3a;
+padding:12px 14px;
+display:flex;
+align-items:center;
+gap:10px;
+position:sticky;
+top:0;
+z-index:20
+}
+.logo{font-weight:900;font-size:20px;white-space:nowrap}
+.logo span{color:#38bdf8}
+.search{
+flex:1;
+background:#1d4ed8;
+border-radius:999px;
+display:flex;
+align-items:center;
+padding:9px 14px;
+gap:8px
+}
+.search input{border:none;background:transparent;color:#fff;width:100%;outline:none}
+.search input::placeholder{color:#dbeafe}
+.pesanan{
+background:#e2e8f0;
+color:#000;
+border:none;
+padding:10px 16px;
+border-radius:999px;
+font-weight:bold;
+cursor:pointer
+}
+.banner{
+margin:14px;
+border-radius:18px;
+overflow:hidden;
+background:linear-gradient(135deg,#1d4ed8,#0f172a);
+min-height:190px;
+position:relative
+}
+.banner img{width:100%;height:190px;object-fit:cover;display:block}
+.banner-text{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+text-shadow:0 2px 6px #000
+}
+.banner-text h2{font-size:26px;font-weight:900}
+.banner-text p{margin-top:8px;font-weight:bold}
+.tabs{display:flex;justify-content:center;gap:6px;margin:16px 12px}
+.tab{
+padding:10px 15px;
+background:#fff;
+color:#000;
+border-radius:999px;
+font-weight:bold;
+font-size:13px;
+cursor:pointer
+}
+.tab.active{background:#0f172a;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 12px}
+.card{
+background:#fff;
+color:#000;
+border-radius:14px;
+overflow:hidden;
+cursor:pointer
+}
+.thumb{width:100%;height:115px;object-fit:cover;background:#dbeafe}
+.card-name{padding:9px 5px;text-align:center;font-weight:bold;font-size:12px}
+.page{display:none}
+.page.active{display:block}
+.detail{padding:12px}
+.hero-game{
+margin:12px;
+padding:18px;
+border-radius:16px;
+background:linear-gradient(135deg,#1d4ed8,#0f172a)
+}
+.hero-game h2{font-size:24px}
+.badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.badge{padding:7px 12px;border-radius:999px;font-weight:bold;font-size:12px}
+.secure{background:#10b981;color:#000}
+.instant{background:#facc15;color:#000}
+.cara{background:#f59e0b;color:#000}
+.block{
+background:#111c44;
+border-radius:16px;
+padding:16px;
+margin-bottom:14px
+}
+.step{
+display:inline-flex;
+width:30px;height:30px;
+background:#06b6d4;
+color:#000;
+border-radius:50%;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+margin-bottom:10px
+}
+label{display:block;font-weight:bold;margin:12px 0 7px}
+input{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:none;
+background:#e0e7ff;
+color:#000;
+outline:none
+}
+.note{font-size:13px;color:#dbeafe;margin-top:12px;line-height:1.6}
+.info-list{font-size:13px;color:#dbeafe;line-height:1.7}
+.section-title{font-weight:bold;margin:16px 0 10px}
+.nominal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.nom{
+background:#123a8c;
+border-radius:12px;
+padding:14px;
+cursor:pointer
+}
+.nom.active{outline:3px solid #60a5fa}
+.nom .price{margin-top:7px;font-weight:bold}
+.buy{
+width:100%;
+margin-top:18px;
+background:#1d4ed8;
+color:#fff;
+border:none;
+padding:16px;
+border-radius:14px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer
+}
+.back{
+background:#fff;
+color:#000;
+border:none;
+padding:11px 16px;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer
+}
+.wa{
+position:fixed;
+bottom:18px;
+right:18px;
+width:55px;height:55px;
+background:#25d366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:27px;
+z-index:30;
+text-decoration:none
+}
+.toast{
+position:fixed;
+bottom:90px;
+left:50%;
+transform:translateX(-50%) translateY(20px);
+background:#16a34a;
+padding:12px 18px;
+border-radius:12px;
+font-weight:bold;
+opacity:0;
+transition:.3s;
+z-index:99
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">IKID <span>STORE</span></div>
+  <div class="search">
+    <span>🔍</span>
+    <input id="search" placeholder="Cari game disini...">
+  </div>
+  <button class="pesanan">PESANAN</button>
+</header>
+
+<!-- BERANDA -->
+<div id="home" class="page active">
+  <div class="banner">
+    <img src="banner.jpg" alt="Banner IKID Store">
+    <div class="banner-text">
+      <h2>IKID STORE</h2>
+      <p>TOP UP GAME TERMURAH</p>
+      <p>ML • FF • PUBG • COD</p>
+      <p>AMAN & CEPAT</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">FAVORITE</div>
+    <div class="tab">GAMES</div>
+    <div class="tab">VOUCHER</div>
+    <div class="tab">OTHERS</div>
+  </div>
+
+  <div class="grid" id="gameGrid">
+    <div class="card" onclick="openPage('mlbb')" data-name="Mobile Legends">
+      <img class="thumb" src="ml.jpg" alt="MLBB">
+      <div class="card-name">Mobile Legends</div>
+    </div>
+
+    <div class="card" onclick="openPage('mcgg')" data-name="Magic Chess Go Go">
+      <img class="thumb" src="magic-chess.jpg" alt="MCGG">
+      <div class="card-name">Magic Chess Go Go</div>
+    </div>
+
+    <div class="card" onclick="openPage('roblox')" data-name="Roblox">
+      <img class="thumb" src="roblox.jpg" alt="Roblox">
+      <div class="card-name">Voucher Roblox</div>
+    </div>
+
+    <div class="card" onclick="openPage('freefire')" data-name="Free Fire">
+      <img class="thumb" src="freefire.jpg" alt="Free Fire">
+      <div class="card-name">Free Fire</div>
+    </div>
+  </div>
+</div>
+
+<!-- MLBB -->
+<div id="mlbb" class="page">
+  <div class="detail">
+    <div class="hero-game">
+      <h2>Mobile Legends ID</h2>
+      <div class="badges">
+        <span class="badge secure">Secure</span>
+        <span class="badge instant">Instant</span>
+        <span class="badge cara">Cara Top Up</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="step">1</div>
+      <h3>Lengkapi Data</h3>
+      <label>User ID</label>
+      <input placeholder="Masukkan User ID">
+      <label>Zone ID</label>
+      <input placeholder="Masukkan Zone ID">
+      <div class="note">Masukkan User ID dan Zone ID dengan benar agar proses cepat.</div>
+      <div class="section-title">INFO</div>
+      <div class="info-list">
+        - Pastikan data sudah benar<br>
+        - Proses cepat dan aman<br>
+        - Jika kendala hubungi admin
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="step">2</div>
+      <h3>Pilih Nominal</h3>
+      <div class="nominal-grid">
+        <div class="nom">Weekly Pass x2<div class="price">Rp 64.326</div></div>
+        <div class="nom">Weekly Pass x3<div class="price">Rp 96.489</div></div>
+        <div class="nom">Weekly Pass x4<div class="price">Rp 128.652</div></div>
+        <div class="nom">Weekly Pass x5<div class="price">Rp 160.815</div></div>
+      </div>
+      <button class="buy" onclick="kirimWA('MLBB')">BUY NOW →</button>
+    </div>
+
+    <button class="back" onclick="backHome()">← Kembali</button>
+  </div>
+</div>
+
+<!-- MCGG -->
+<div id="mcgg" class="page">
+  <div class="detail">
+    <div class="hero-game">
+      <h2>Magic Chess Go Go ID</h2>
+      <div class="badges">
+        <span class="badge secure">Secure</span>
+        <span class="badge instant">Instant</span>
+        <span class="badge cara">Cara Top Up</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="step">1</div>
+      <h3>Lengkapi Data</h3>
+      <label>User ID</label>
+      <input placeholder="Masukkan User ID">
+      <label>Server</label>
+      <input placeholder="Masukkan Server">
+      <div class="note">Gunakan ID Magic Chess Go Go, bukan ID Mobile Legends.</div>
+    </div>
+
+    <div class="block">
+      <div class="step">2</div>
+      <h3>Pilih Nominal</h3>
+      <div class="nominal-grid">
+        <div class="nom">Weekly Card<div class="price">Rp 34.166</div></div>
+        <div class="nom">5 Diamonds<div class="price">Rp 1.689</div></div>
+        <div class="nom">11 Diamonds<div class="price">Rp 3.578</div></div>
+        <div class="nom">12 Diamonds<div class="price">Rp 3.718</div></div>
+      </div>
+      <button class="buy" onclick="kirimWA('MCGG')">BUY NOW →</button>
+    </div>
+
+    <button class="back" onclick="backHome()">← Kembali</button>
+  </div>
+</div>
+
+<!-- ROBLOX -->
+<div id="roblox" class="page">
+  <div class="detail">
+    <div class="hero-game">
+      <h2>Voucher Roblox</h2>
+      <div class="badges">
+        <span class="badge secure">Secure</span>
+        <span class="badge instant">Instant</span>
+        <span class="badge cara">Cara Top Up</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="step">1</div>
+      <h3>Pilih Nominal</h3>
+      <div class="section-title">ROBUX</div>
+      <div class="nominal-grid">
+        <div class="nom">100 Robux<div class="price">Rp 22.063</div></div>
+        <div class="nom">800 Robux<div class="price">Rp 170.331</div></div>
+        <div class="nom">2000 Robux<div class="price">Rp 418.297</div></div>
+        <div class="nom">4500 Robux<div class="price">Rp 916.251</div></div>
+      </div>
+      <button class="buy" onclick="kirimWA('Roblox')">BUY NOW →</button>
+    </div>
+
+    <button class="back" onclick="backHome()">← Kembali</button>
+  </div>
+</div>
+
+<!-- FREE FIRE -->
+<div id="freefire" class="page">
+  <div class="detail">
+    <div class="hero-game">
+      <h2>Free Fire</h2>
+      <div class="badges">
+        <span class="badge secure">Secure</span>
+        <span class="badge instant">Instant</span>
+        <span class="badge cara">Cara Top Up</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="step">1</div>
+      <h3>Lengkapi Data</h3>
+      <label>User ID</label>
+      <input placeholder="Masukkan User ID">
+      <div class="note">Masukkan ID Free Fire kamu dengan benar.</div>
+    </div>
+
+    <div class="block">
+      <div class="step">2</div>
+      <h3>Pilih Nominal</h3>
+      <div class="nominal-grid">
+        <div class="nom">5 Diamonds<div class="price">Rp 884</div></div>
+        <div class="nom">10 Diamonds<div class="price">Rp 1.764</div></div>
+        <div class="nom">12 Diamonds<div class="price">Rp 2.057</div></div>
+        <div class="nom">20 Diamonds<div class="price">Rp 3.643</div></div>
+      </div>
+      <button class="buy" onclick="kirimWA('Free Fire')">BUY NOW →</button>
+    </div>
+
+    <button class="back" onclick="backHome()">← Kembali</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<a class="wa" href="https://wa.me/6289665382553" target="_blank">💬</a>
+
+<script>
+function openPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function backHome(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('.nom').forEach(n=>{
+  n.onclick=()=>{
+    document.querySelectorAll('.nom').forEach(x=>x.classList.remove('active'));
+    n.classList.add('active');
+  }
+});
+
+function kirimWA(game){
+  const pesan = `Halo IKID STORE! Saya mau order ${game}`;
+  window.open(`https://wa.me/6289665382553?text=${encodeURIComponent(pesan)}`,'_blank');
+}
+
+document.getElementById('search').onkeyup=function(){
+  const q=this.value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=c.dataset.name.toLowerCase().includes(q)?'block':'none';
+  });
+}
+</script>
+
+</body>
+</html>
