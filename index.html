@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IKID SHOP - Top Up Termurah</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#160826;color:#fff;padding-bottom:50px}
+
+/* WALLPAPER */
+.wallpaper{
+position:fixed;
+inset:0;
+z-index:0;
+background:
+linear-gradient(to bottom,rgba(22,8,38,.88),rgba(22,8,38,.97)),
+url('images/wallpaper.jpg') center/cover no-repeat;
+}
+.container{position:relative;z-index:2}
+
+/* HEADER */
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px;
+background:rgba(18,7,34,.96);
+position:sticky;
+top:0;
+z-index:20;
+border-bottom:1px solid #3b1866;
+}
+.menu{font-size:24px;cursor:pointer}
+.logo{font-size:24px;font-weight:900}
+.logo span{color:#c084fc}
+.search-icon{
+width:40px;height:40px;border-radius:50%;
+background:#fff;color:#160826;
+display:flex;align-items:center;justify-content:center;
+font-weight:bold;cursor:pointer
+}
+
+/* BANNER */
+.banner{
+margin:14px;
+border-radius:20px;
+overflow:hidden;
+background:linear-gradient(135deg,#7c3aed,#2563eb);
+padding:26px 20px;
+min-height:190px;
+position:relative;
+}
+.banner h1{font-size:30px;font-weight:900}
+.banner h2{font-size:23px;font-weight:900;margin-top:2px}
+.banner p{margin-top:10px;font-size:14px}
+.banner-btn{
+margin-top:16px;
+background:#fbbf24;
+color:#111;
+border:none;
+padding:11px 18px;
+border-radius:999px;
+font-weight:bold;
+cursor:pointer
+}
+.dots{text-align:center;margin-top:10px}
+.dots span{
+display:inline-block;
+width:8px;height:8px;
+background:#ffffff55;
+border-radius:50%;
+margin:0 3px
+}
+.dots .active{background:#f472b6;width:18px;border-radius:99px}
+
+/* SEARCH */
+.search-box{
+margin:14px;
+background:#2a1445;
+border:1px solid #3b1866;
+border-radius:14px;
+padding:12px;
+display:none
+}
+.search-box.active{display:block}
+.search-box input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #3b1866;
+background:#160826;
+color:#fff;
+outline:none
+}
+
+/* SECTION */
+.section{margin:22px 14px}
+.section-title{
+display:flex;align-items:center;gap:8px;
+font-size:21px;font-weight:bold;margin-bottom:14px
+}
+
+/* GRID GAME */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:11px
+}
+.card{
+background:#2a1445;
+border:1px solid #3b1866;
+border-radius:16px;
+overflow:hidden;
+cursor:pointer;
+transition:.2s
+}
+.card:active{transform:scale(.96)}
+.thumb{
+width:100%;
+height:115px;
+object-fit:cover;
+background:#3b1866
+}
+.card-body{padding:10px 6px;text-align:center}
+.card-body h3{font-size:13px;font-weight:bold}
+.card-body p{font-size:11px;color:#c4b5fd;margin-top:3px}
+
+/* DETAIL */
+.page{display:none}
+.page.active{display:block}
+.info-strip{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:14px
+}
+.info-strip div{
+background:#2a1445;
+border:1px solid #3b1866;
+padding:9px 11px;
+border-radius:999px;
+font-size:12px;
+font-weight:bold
+}
+.cara{
+background:#2a1445;
+border:1px solid #3b1866;
+border-radius:16px;
+padding:16px;
+margin:14px
+}
+.cara h3{margin-bottom:12px}
+.cara p{font-size:13px;color:#e9d5ff;margin:7px 0}
+.notice{
+background:#fef3c7;
+color:#78350f;
+padding:14px;
+border-radius:14px;
+margin:14px;
+font-size:13px
+}
+.form-box{
+background:#2a1445;
+border:1px solid #3b1866;
+border-radius:16px;
+padding:16px;
+margin:14px
+}
+.step{
+display:inline-flex;
+width:30px;height:30px;
+background:#ec4899;
+border-radius:50%;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+margin-bottom:12px
+}
+label{display:block;font-weight:bold;margin:14px 0 7px;font-size:14px}
+input,select{
+width:100%;
+padding:13px;
+background:#160826;
+border:1px solid #3b1866;
+border-radius:12px;
+color:#fff;
+outline:none
+}
+.row2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+.nominal-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:11px;
+margin-top:14px
+}
+.nom{
+background:#160826;
+border:1px solid #3b1866;
+border-radius:14px;
+padding:14px;
+cursor:pointer;
+position:relative
+}
+.nom.active{
+border-color:#ec4899;
+background:#3b1866
+}
+.nom .price{color:#f472b6;font-weight:bold;margin-top:7px}
+.tag{
+position:absolute;
+top:8px;right:8px;
+background:#ef4444;
+color:#fff;
+font-size:10px;
+padding:3px 7px;
+border-radius:99px
+}
+.buy{
+width:100%;
+margin-top:18px;
+background:linear-gradient(135deg,#ec4899,#be185d);
+border:none;
+color:#fff;
+padding:16px;
+border-radius:14px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer
+}
+.buy:disabled{opacity:.6}
+
+/* BOX */
+.box{
+background:#2a1445;
+border:1px solid #3b1866;
+border-radius:16px;
+padding:16px;
+margin:14px
+}
+.faq-q{font-weight:bold;cursor:pointer;padding:9px 0}
+.faq-a{display:none;color:#d8b4fe;font-size:13px;padding-bottom:10px}
+.testi{
+background:#160826;
+border:1px solid #3b1866;
+border-radius:12px;
+padding:12px;
+margin-top:11px
+}
+.testi b{color:#f472b6}
+
+/* FLOAT */
+.wa{
+position:fixed;
+bottom:20px;right:20px;
+width:56px;height:56px;
+background:#25d366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+z-index:30;
+box-shadow:0 0 20px #25d36688;
+text-decoration:none
+}
+.toast{
+position:fixed;
+bottom:95px;
+left:50%;
+transform:translateX(-50%) translateY(20px);
+background:#22c55e;
+color:#052e16;
+padding:12px 18px;
+border-radius:12px;
+font-weight:bold;
+opacity:0;
+transition:.3s;
+z-index:99
+}
+.toast.show{
+opacity:1;
+transform:translateX(-50%) translateY(0)
+}
+.clock{font-size:12px;color:#d8b4fe;margin-top:5px}
+
+@media(min-width:768px){
+body{max-width:520px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+
+<div class="wallpaper"></div>
+<div class="container">
+
+<header>
+  <div class="menu">☰</div>
+  <div class="logo">IKID <span>SHOP</span></div>
+  <div class="search-icon" onclick="toggleSearch()">⌕</div>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+  <div class="banner">
+    <h1>PAYDAY</h1>
+    <h2>TOP UP PARTY!</h2>
+    <p>⚡ Gajian tiba, Top Up semua game dijamin murah!</p>
+    <button class="banner-btn" onclick="scrollToGame()">Top Up Sekarang</button>
+  </div>
+  <div class="dots"><span></span><span class="active"></span><span></span></div>
+
+  <div class="search-box" id="searchBox">
+    <input id="search" placeholder="Cari game disini...">
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔥 Paling Laris</div>
+    <div class="grid" id="gameGrid">
+
+      <div class="card" data-name="Mobile Legends">
+        <img class="thumb" src="images/ml.jpg" alt="ML">
+        <div class="card-body">
+          <h3>Mobile Legends</h3>
+          <p>MOONTON</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Free Fire">
+        <img class="thumb" src="images/ff.jpg" alt="FF">
+        <div class="card-body">
+          <h3>Free Fire</h3>
+          <p>GARENA</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Honor Of Kings">
+        <img class="thumb" src="images/hok.jpg" alt="HOK">
+        <div class="card-body">
+          <h3>Honor Of Kings</h3>
+          <p>LEVEL INFINITE</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="PUBG Mobile">
+        <img class="thumb" src="images/pubg.jpg" alt="PUBG">
+        <div class="card-body">
+          <h3>PUBG Mobile</h3>
+          <p>LEVEL INFINITE</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Valorant">
+        <img class="thumb" src="images/valorant.jpg" alt="Valorant">
+        <div class="card-body">
+          <h3>Valorant</h3>
+          <p>RIOT GAMES</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Magic Chess">
+        <img class="thumb" src="images/magic-chess.jpg" alt="Magic Chess">
+        <div class="card-body">
+          <h3>Magic Chess</h3>
+          <p>MOONTON</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Delta Force">
+        <img class="thumb" src="images/delta.jpg" alt="Delta Force">
+        <div class="card-body">
+          <h3>Delta Force</h3>
+          <p>GARENA</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Roblox">
+        <img class="thumb" src="images/roblox.jpg" alt="Roblox">
+        <div class="card-body">
+          <h3>Roblox</h3>
+          <p>ROBLOX</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Steam Wallet">
+        <img class="thumb" src="images/steam.jpg" alt="Steam">
+        <div class="card-body">
+          <h3>Steam Wallet</h3>
+          <p>STEAM</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Genshin Impact">
+        <img class="thumb" src="images/genshin.jpg" alt="Genshin">
+        <div class="card-body">
+          <h3>Genshin Impact</h3>
+          <p>HOYOVERSE</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Clash of Clans">
+        <img class="thumb" src="images/coc.jpg" alt="COC">
+        <div class="card-body">
+          <h3>Clash of Clans</h3>
+          <p>SUPERCELL</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="Clash Royale">
+        <img class="thumb" src="images/cr.jpg" alt="CR">
+        <div class="card-body">
+          <h3>Clash Royale</h3>
+          <p>SUPERCELL</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="box">
+      <h3 style="color:#c084fc">FAQ</h3>
+      <div class="faq-q" onclick="toggleFaq(this)">Berapa lama proses? ⚡</div>
+      <div class="faq-a">Biasanya 5-15 menit, tergantung antrian.</div>
+      <div class="faq-q" onclick="toggleFaq(this)">Apakah aman?</div>
+      <div class="faq-a">Aman, tidak perlu password akun.</div>
+      <div class="faq-q" onclick="toggleFaq(this)">Kalau salah ID?</div>
+      <div class="faq-a">Segera hubungi admin lewat WA.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="box">
+      <h3 style="color:#c084fc">Testimoni</h3>
+      <div class="testi"><b>Rizky</b><br>Top up cepat, harga murah!</div>
+      <div class="testi"><b>Alya</b><br>Admin ramah, recommended.</div>
+      <div class="testi"><b>Dimas</b><br>Prosesnya cepat banget.</div>
+      <div class="clock" id="clock">--:--:--</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DETAIL -->
+<div id="detail" class="page">
+
+  <div class="info-strip">
+    <div>⚡ Proses Cepat</div>
+    <div>💬 Layanan Chat 24/7</div>
+    <div>💳 Pembayaran Aman</div>
+  </div>
+
+  <div class="cara">
+    <h3 id="detailTitle">Cara Top Up</h3>
+    <p>1. Masukkan User ID dan Zone ID kamu.</p>
+    <p>2. Pastikan ID benar dan tidak ada spasi.</p>
+    <p>3. Pilih nominal top up.</p>
+    <p>4. Pilih metode pembayaran.</p>
+    <p>5. Klik Buy Now, lalu kirim ke WA.</p>
+  </div>
+
+  <div class="notice">
+    Akun harus region Indonesia. Cek kembali ID sebelum melakukan pesanan!
+  </div>
+
+  <div class="form-box">
+    <div class="step">1</div>
+    <h3>Masukkan ID</h3>
+
+    <div class="row2">
+      <div>
+        <label>User ID</label>
+        <input id="userId" placeholder="User ID">
+      </div>
+      <div>
+        <label>Zone ID</label>
+        <input id="zoneId" placeholder="Zone ID">
+      </div>
+    </div>
+
+    <button class="buy" style="background:#7c3aed" onclick="copyId()">Salin ID</button>
+
+    <div class="step" style="margin-top:20px">2</div>
+    <h3>Pilih Nominal</h3>
+
+    <div class="nominal-grid" id="nominalGrid"></div>
+
+    <label>Metode Pembayaran</label>
+    <select id="bayar" onchange="showPay()">
+      <option value="">-- Pilih --</option>
+      <option>QRIS</option>
+      <option>Transfer Bank</option>
+      <option>E-Wallet</option>
+    </select>
+
+    <div id="payInfo" style="margin-top:12px"></div>
+
+    <button class="buy" id="buyBtn" onclick="kirimWA()">BUY NOW →</button>
+  </div>
+
+  <div style="text-align:center;margin-top:16px">
+    <button style="background:#7c3aed;color:#fff;border:none;padding:11px 18px;border-radius:12px;font-weight:bold" onclick="backHome()">
+      ← Kembali
+    </button>
+  </div>
+
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<a class="wa" href="https://wa.me/6289665382553" target="_blank">💬</a>
+
+<script>
+const ADMIN_WA = "6289665382553";
+let gameAktif = "";
+let nominal = null;
+
+const dataGame = {
+  "Mobile Legends":[
+    {nama:"5 Diamonds",harga:1582},
+    {nama:"10 Diamonds",harga:3180},
+    {nama:"28 Diamonds",harga:8962},
+    {nama:"59 Diamonds",harga:17934}
+  ],
+  "Free Fire":[
+    {nama:"50 Diamond",harga:8000},
+    {nama:"70 Diamond",harga:10000},
+    {nama:"140 Diamond",harga:20000}
+  ],
+  "Honor Of Kings":[
+    {nama:"80 Tokens",harga:15000},
+    {nama:"240 Tokens",harga:42000}
+  ],
+  "PUBG Mobile":[
+    {nama:"660 UC",harga:120000},
+    {nama:"1800 UC",harga:300000}
+  ],
+  "Valorant":[
+    {nama:"475 VP",harga:65000},
+    {nama:"1000 VP",harga:130000}
+  ],
+  "Magic Chess":[
+    {nama:"Normal",harga:15000},
+    {nama:"Premium",harga:35000}
+  ],
+  "Delta Force":[
+    {nama:"300 CP",harga:55000},
+    {nama:"680 CP",harga:120000}
+  ],
+  "Roblox":[
+    {nama:"80 Robux",harga:15000},
+    {nama:"400 Robux",harga:70000}
+  ],
+  "Steam Wallet":[
+    {nama:"Rp 60.000",harga:60000},
+    {nama:"Rp 120.000",harga:120000}
+  ],
+  "Genshin Impact":[
+    {nama:"60 Genesis",harga:15000},
+    {nama:"330 Genesis",harga:75000}
+  ],
+  "Clash of Clans":[
+    {nama:"80 Gems",harga:18000},
+    {nama:"500 Gems",harga:95000}
+  ],
+  "Clash Royale":[
+    {nama:"80 Gems",harga:18000},
+    {nama:"500 Gems",harga:95000}
+  ]
+};
+
+document.querySelectorAll(".card").forEach(card=>{
+  card.onclick = ()=>{
+    gameAktif = card.dataset.name;
+    document.getElementById("detailTitle").textContent = "Cara Top Up " + gameAktif;
+    document.getElementById("home").classList.remove("active");
+    document.getElementById("detail").classList.add("active");
+    renderNominal();
+    window.scrollTo({top:0});
+  }
+});
+
+function renderNominal(){
+  const box = document.getElementById("nominalGrid");
+  box.innerHTML = "";
+  nominal = null;
+
+  const list = dataGame[gameAktif] || [
+    {nama:"Nominal 1",harga:5000},
+    {nama:"Nominal 2",harga:10000}
+  ];
+
+  list.forEach(item=>{
+    const d = document.createElement("div");
+    d.className = "nom";
+    d.innerHTML = `
+      <div class="tag">HOT</div>
+      <div>${item.nama}</div>
+      <div class="price">Rp ${item.harga.toLocaleString("id-ID")}</div>
+    `;
+    d.onclick = ()=>{
+      document.querySelectorAll(".nom").forEach(x=>x.classList.remove("active"));
+      d.classList.add("active");
+      nominal = item;
+    };
+    box.appendChild(d);
+  });
+}
+
+function backHome(){
+  document.getElementById("detail").classList.remove("active");
+  document.getElementById("home").classList.add("active");
+  window.scrollTo({top:0});
+}
+
+function toggleSearch(){
+  document.getElementById("searchBox").classList.toggle("active");
+}
+
+document.getElementById("search").onkeyup =
