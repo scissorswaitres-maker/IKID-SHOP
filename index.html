@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ikidstore - Top-Up Game & Produk Digital Tercepat & Termurah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            violet: '#8b5cf6',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Card hover glow effect */
+        .game-card:hover .game-card-glow {
+            opacity: 1;
+        }
+
+        /* Hide scrollbar for category tabs on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Toast Animation */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast-enter {
+            animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .toast-exit {
+            animation: fadeOut 0.3s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col">
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== NAVBAR STICKY ==================== -->
+    <header class="sticky top-0 z-50 glass border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="switchView('home'); return false;" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-violet-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt text-white text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">ikidstore</span>
+                        <span class="text-[10px] font-semibold tracking-widest text-slate-400 uppercase -mt-1">Instant &amp; Murah</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="switchView('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-cyan-400 bg-cyan-500/10 transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-house"></i> Beranda
+                    </button>
+                    <button onclick="openTrackOrderModal()" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-location"></i> Cek Transaksi
+                    </button>
+                    <button onclick="openCalculatorModal()" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Kalkulator MLBB
+                    </button>
+                    <a href="#promo-section" onclick="switchView('home')" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-tags"></i> Promo
+                    </a>
+                </nav>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-xs relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Cari game atau voucher..." class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-400 outline-none transition-all">
+                     </div>
+
+                <!-- Right Actions: Profile/Saldo & Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Simulated User Account Button -->
+                    <button onclick="openAccountModal()" class="flex items-center gap-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded-xl px-3 py-2 transition-all">
+                        <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-white text-xs font-bold">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div class="text-left hidden sm:block">
+                            <div class="text-[10px] text-slate-400 leading-none">Saldo Akun</div>
+                            <div id="user-balance-nav" class="text-xs font-bold text-emerald-400 leading-tight mt-0.5">Rp 250.000</div>
+                        </div>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800/80 space-y-2">
+                <!-- Mobile Search -->
+                <div class="relative mb-3">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" oninput="handleSearch(this.value)" placeholder="Cari game atau voucher..." class="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-cyan-500">
+                </div>
+                <button onclick="switchView('home'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 font-semibold text-sm">
+                    <i class="fa-solid fa-house w-5"></i> Beranda
+                </button>
+                <button onclick="openTrackOrderModal(); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-medium text-sm">
+                    <i class="fa-solid fa-magnifying-glass-location w-5"></i> Cek Transaksi
+                </button>
+                <button onclick="openCalculatorModal(); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-medium text-sm">
+                    <i class="fa-solid fa-calculator w-5"></i> Kalkulator Win Rate MLBB
+                </button>
+                <a href="#promo-section" onclick="switchView('home'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-medium text-sm">
+                    <i class="fa-solid fa-tags w-5"></i> Promo &amp; Flash Sale
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1">
+        <!-- HOME VIEW -->
+        <div id="view-home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
+            
+            <!-- 1. HERO BANNER SLIDER -->
+            <section id="promo-section" class="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-800/80 group">
+                <div id="hero-slider" class="relative h-56 sm:h-72 md:h-96 w-full overflow-hidden">
+                    <!-- Slides injected by JS -->
+                </div>
+                
+                <!-- Slider Controls -->
+                <button onclick="prevSlide()" aria-label="Slide Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-cyan-500/80">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="nextSlide()" aria-label="Slide Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-cyan-500/80">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <!-- Slide Indicators -->
+                <div id="slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10"></div>
+            </section>
+
+            <!-- 2. FLASH SALE BAR -->
+            <section class="bg-gradient-to-r from-slate-900 via-slate-900 to-violet-950/50 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 animate-pulse-slow">
+                            <i class="fa-solid fa-fire text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                                FLASH SALE HARI INI
+                            </h2>
+                            <p class="text-xs text-slate-400">Harga miring terbatas! Langsung masuk 1-3 detik.</p>
+                        </div>
+                    </div>
+                    <!-- Countdown -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-400 font-medium mr-1">Berakhir dalam:</span>
+                        <span id="fs-hours" class="bg-slate-950 border border-slate-700 text-cyan-400 font-mono font-bold px-2.5 py-1.5 rounded-lg text-sm">02</span>
+                        <span class="text-slate-500 font-bold">:</span>
+                        <span id="fs-minutes" class="bg-slate-950 border border-slate-700 text-cyan-400 font-mono font-bold px-2.5 py-1.5 rounded-lg text-sm">45</span>
+                        <span class="text-slate-500 font-bold">:</span>
+                        <span id="fs-seconds" class="bg-slate-950 border border-slate-700 text-rose-400 font-mono font-bold px-2.5 py-1.5 rounded-lg text-sm">18</span>
+                    </div>
+                </div>
+
+                <!-- Flash Sale Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="flash-sale-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- 3. CATALOG & CATEGORY FILTER -->
+            <section id="catalog-section" class="space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-white tracking-tight">Katalog Produk &amp; Game</h2>
+                        <p class="text-sm text-slate-400 mt-1">Pilih game atau produk digital favoritmu dengan harga terbaik.</p>
+                    </div>
+                    
+                    <!-- Category Tabs -->
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Game Grid -->
+                <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Empty State Search -->
+                <div id="empty-search" class="hidden py-16 text-center bg-slate-900/50 border border-slate-800 rounded-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-500 text-2xl">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Produk tidak ditemukan</h3>
+                    <p class="text-sm text-slate-400
+                    mt-1">Coba gunakan kata kunci lain atau pilih kategori "Populer".</p>
+                    <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors">
+                        Tampilkan Semua Produk
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. VALUE PROPOSITION / KEUNGGULAN -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+                        <i class="fa-solid fa-bolt-lightning text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm">Proses Kilat 1-3 Detik</h3>
+                        <p class="text-xs text-slate-400 mt-1">Sistem otomatis 24 jam nonstop tanpa perlu menunggu lama.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm">100% Legal &amp; Aman</h3>
+                        <p class="text-xs text-slate-400 mt-1">Seluruh produk berasal dari distributor resmi anti-banned.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 shrink-0">
+                        <i class="fa-solid fa-credit-card text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm">Pembayaran Lengkap</h3>
+                        <p class="text-xs text-slate-400 mt-1">Dukung QRIS, DANA, OVO, GoPay, VA Bank, hingga Minimarket.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
+                        <i class="fa-solid fa-headset text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm">CS Responsif 24/7</h3>
+                        <p class="text-xs text-slate-400 mt-1">Tim support ramah siap membantu kendala transaksimu kapan saja.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== ORDER VIEW (STEP-BY-STEP) ==================== -->
+        <div id="view-order" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-32">
+            <!-- Back Button -->
+            <button onclick="switchView('home')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-cyan-400 mb-6 transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Katalog
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Game Info Card -->
+                <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                        <div id="order-game-banner" class="h-36 bg-gradient-to-br from-cyan-600 to-violet-700 relative p-5 flex items-end">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                            <div class="relative z-10 flex items-center gap-4">
+                                <div id="order-game-icon" class="w-16 h-16 rounded-2xl shadow-lg border-2 border-white/20 flex items-center justify-center text-3xl bg-slate-800 text-white shrink-0"></div>
+                                <div>
+                                    <span id="order-game-badge" class="inline-block px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold uppercase tracking-wider mb-1">Instant</span>
+                                    <h1 id="order-game-title" class="text-xl font-extrabold text-white leading-tight">Mobile Legends</h1>
+                                    <p id="order-game-publisher" class="text-xs text-slate-300">Moonton</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <p id="order-game-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Top up Diamonds resmi 100% legal. Cukup masukkan User ID dan Zone ID, pilih nominal, bayar, dan Diamonds langsung masuk ke akun Anda dalam hitungan detik!
+                            </p>
+                            <div class="pt-3 border-t border-slate-800 space-y-2 text-xs text-slate-400">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-400"></i> Layanan Aktif 24 Jam</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-400"></i> Garansi Uang Kembali 100%</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-400"></i> Otomatis Cek Nickname</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Promo Code Hint Box -->
+                    <div class="bg-gradient-to-br from-violet-950/60 to-slate-900 border border-violet-500/30 rounded-2xl p-4">
+                        <div class="flex items-center gap-2 text-violet-300 font-bold text-xs uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-ticket"></i> Kode Promo Aktif
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center justify-between bg-slate-950/60 border border-slate-800 rounded-lg px-3 py-2">
+                                <div>
+                                    <span class="font-mono font-bold text-cyan-400">PROMO10</span>
+                                    <span class="text-slate-400 ml-1.5">Diskon 10%</span>
+                                </div>
+                                <button onclick="applyQuickPromo('PROMO10')" class="text-cyan-400 hover:text-cyan-300 font-semibold">Pakai</button>
+                            </div>
+                            <div class="flex items-center justify-between bg-slate-950/60 border border-slate-800 rounded-lg px-3 py-2">
+                                <div>
+                                    <span class="font-mono font-bold text-emerald-400">HEMAT5K</span>
+                                    <span class="text-slate-400 ml-1.5">Potongan Rp 5.000</span>
+                                </div>
+                                <button onclick="applyQuickPromo('HEMAT5K')" class="text-emerald-400 hover:text-emerald-300
+                                font-semibold">Pakai</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Step-by-Step Form -->
+                <div class="lg:col-span-8 space-y-5">
+                    
+                    <!-- STEP 1: DATA AKUN -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-cyan-500 text-slate-950 font-extrabold flex items-center justify-center text-sm shadow-lg shadow-cyan-500/20">1</span>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Masukkan Data Akun</h2>
+                        </div>
+                        
+                        <div id="account-inputs-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Dynamically injected based on game type -->
+                        </div>
+
+                        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <button onclick="checkNickname()" id="btn-check-nick" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-400 font-semibold text-xs sm:text-sm transition-all">
+                                <i class="fa-solid fa-user-check"></i> Cek Nickname
+                            </button>
+                            <div id="nickname-result" class="hidden flex items-center gap-2 text-xs sm:text-sm bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3.5 py-2 rounded-xl font-semibold">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Akun ditemukan: <strong id="nickname-text" class="text-white">ProPlayer_ID</strong></span>
+                            </div>
+                        </div>
+                        <p id="account-helper" class="text-[11px] text-slate-400 mt-3 leading-relaxed">
+                            <i class="fa-solid fa-circle-info text-cyan-400 mr-1"></i> Untuk menemukan User ID &amp; Zone ID Anda, klik avatar di pojok kiri atas layar utama game.
+                        </p>
+                    </div>
+
+                    <!-- STEP 2: PILIH NOMINAL -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-cyan-500 text-slate-950 font-extrabold flex items-center justify-center text-sm shadow-lg shadow-cyan-500/20">2</span>
+                                <h2 class="text-base sm:text-lg font-bold text-white">Pilih Nominal Top-Up</h2>
+                            </div>
+                            <span id="order-currency-label" class="text-xs text-slate-400 font-medium">Diamonds</span>
+                        </div>
+                        
+                        <div id="nominals-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: METODE PEMBAYARAN -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-cyan-500 text-slate-950 font-extrabold flex items-center justify-center text-sm shadow-lg shadow-cyan-500/20">3</span>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Pilih Metode Pembayaran</h2>
+                        </div>
+
+                        <div id="payment-methods-accordion" class="space-y-3">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: KODE PROMO & KONTAK -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-cyan-500 text-slate-950 font-extrabold flex items-center justify-center text-sm shadow-lg shadow-cyan-500/20">4</span>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Kode Promo &amp; Detail Kontak</h2>
+                        </div>
+
+                        <!-- Promo Input -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2">Kode Promo (Opsional)</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="promo-input" placeholder="Masukkan kode (cth: PROMO10)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-sm text-white uppercase placeholder:normal-case outline-none transition-all">
+                                <button onclick="applyPromoCode()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm transition-colors shrink-0">
+                                    Gunakan
+                                </button>
+                            </div>
+                            <p id="promo-message" class="hidden text-xs mt-2 font-medium"></p>
+                        </div>
+
+                        <!-- Contact Input -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2">Nomor WhatsApp <span class="text-rose-400">*</span></label>
+                                <input type="tel" id="contact-wa" placeholder="081234567890" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all">
+                                <p class="text-[11px] text-slate-500 mt-1">Bukti transaksi akan dikirim ke WhatsApp ini.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2">Email (Opsional)</label>
+                                <input type="email" id="contact-email" placeholder="nama@email.com" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STICKY BOTTOM CHECKOUT BAR -->
+            <div class="fixed bottom-0 left-0 right-0 z-40 glass border-t border-slate-800 shadow-2xl">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+                    <div class="min-w-0">
+                        <div id="checkout-item-summary" class="text-xs text-slate-400 truncate">Belum ada item dipilih</div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="checkout-total-price" class="text-lg sm:text-xl font-extrabold text-cyan-400">Rp 0</span>
+                            <span id="checkout-discount-badge" class="hidden text-[10px] font-bold bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded">Hemat</span>
+                        </div>
+                    </div>
+                    <button onclick="openConfirmModal()" class="px-6 sm:px-8 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition-all active:scale-95 shrink-0 flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i> Beli Sekarang
+                        </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: INVOICE PEMBAYARAN ==================== -->
+    <div id="modal-invoice" class="hidden fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden my-8">
+            <div class="bg-gradient-to-r from-slate-950 to-slate-900 p-5 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Nomor Invoice</div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <span id="inv-number" class="font-mono font-extrabold text-cyan-400 text-base">IKID-000000</span>
+                        <button onclick="copyText(document.getElementById('inv-number').textContent, 'Nomor Invoice disalin!')" class="text-slate-400 hover:text-white text-xs"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-invoice')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
+                <!-- Status Banner -->
+                <div id="inv-status-banner" class="rounded-xl p-4 border flex items-center justify-between gap-3 bg-amber-500/10 border-amber-500/30">
+                    <div class="flex items-center gap-3">
+                        <div id="inv-status-icon" class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <div id="inv-status-title" class="font-extrabold text-amber-400 text-sm">MENUNGGU PEMBAYARAN</div>
+                            <div id="inv-status-sub" class="text-xs text-slate-300">Selesaikan pembayaran sebelum waktu habis.</div>
+                        </div>
+                    </div>
+                    <div id="inv-timer-box" class="font-mono font-extrabold text-base text-amber-400 bg-slate-950/80 px-3 py-1.5 rounded-lg border border-amber-500/30 shrink-0">
+                        15:00
+                    </div>
+                </div>
+
+                <!-- Payment Instructions (QRIS / VA) -->
+                <div id="inv-payment-box" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center space-y-3">
+                    <div class="text-xs font-semibold text-slate-400">Metode: <span id="inv-method-name" class="text-white font-bold">QRIS</span></div>
+                    
+                    <!-- QRIS Dummy Visual -->
+                    <div id="inv-qris-visual" class="mx-auto w-44 h-44 bg-white rounded-xl p-2 flex flex-col items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-qrcode text-slate-900 text-8xl"></i>
+                        <span class="text-[9px] font-bold text-slate-800 mt-1">SCAN QRIS IKIDSTORE</span>
+                    </div>
+
+                    <!-- VA Number Visual -->
+                    <div id="inv-va-visual" class="hidden space-y-2 py-2">
+                        <div class="text-xs text-slate-400">Nomor Virtual Account / Kode Bayar</div>
+                        <div class="flex items-center justify-center gap-2 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3">
+                            <span id="inv-va-number" class="font-mono font-extrabold text-lg text-white tracking-wider">880123456789</span>
+                            <button onclick="copyText(document.getElementById('inv-va-number').textContent, 'Kode bayar disalin!')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/30 text-xs font-bold">Salin</button>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-400">Total yang harus dibayar:</div>
+                    <div class="flex items-center justify-center gap-2">
+                        <span id="inv-total-amount" class="text-2xl font-extrabold text-cyan-400">Rp 0</span>
+                        <button onclick="copyText(document.getElementById('inv-total-amount').textContent.replace(/[^0-9]/g, ''), 'Nominal disalin!')" class="text-slate-400 hover:text-white text-xs"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <!-- Order Details -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="font-bold text-white uppercase tracking-wider mb-2">Detail Pesanan</div>
+                    <div class="flex justify-between"><span class="text-slate-400">Produk</span><span id="inv-detail-game" class="text-white font-semibold"></span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Item</span><span id="inv-detail-item" class="text-white font-semibold"></span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Data Akun</span><span id="inv-detail-account" class="text-cyan-400 font-mono font-semibold"></span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Tanggal</span><span id="inv-detail-date" class="text-slate-300"></span></div>
+                </div>
+            </div>
+
+            <div class="p-5 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
+                <button id="btn-simulate-pay" onclick="simulatePaymentSuccess()" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-check-double"></i> Simulasi Bayar Sekarang
+                </button>
+                <button onclick="closeModal('modal-invoice')" class="py-3 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition-colors">
+                Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CEK PESANAN (TRACK ORDER) ==================== -->
+    <div id="modal-track" class="hidden fixed inset-0 z-[75] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-magnifying-glass-location text-cyan-400 text-lg"></i>
+                    <h3 class="text-lg font-extrabold text-white">Cek Pesanan &amp; Riwayat</h3>
+                </div>
+                <button onclick="closeModal('modal-track')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto">
+                <div class="flex gap-2">
+                    <input type="text" id="track-input" placeholder="Masukkan Nomor Invoice (IKID-...)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    <button onclick="searchOrderByInvoice()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors">Cari</button>
+                </div>
+
+                <div>
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Riwayat Transaksi Anda (LocalStorage)</div>
+                    <div id="order-history-list" class="space-y-2.5">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: KALKULATOR WIN RATE MLBB ==================== -->
+    <div id="modal-calc" class="hidden fixed inset-0 z-[75] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-violet-950/50 to-slate-900">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-calculator text-violet-400 text-lg"></i>
+                    <h3 class="text-lg font-extrabold text-white">Kalkulator Win Rate MLBB</h3>
+                </div>
+                <button onclick="closeModal('modal-calc')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs text-slate-400">Hitung berapa kemenangan beruntun (Win Streak) tanpa kalah yang kamu butuhkan untuk mencapai target Win Rate impian.</p>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Total Pertandingan Saat Ini</label>
+                        <input type="number" id="calc-total" placeholder="Contoh: 350" class="w-full bg-slate-950 border border-slate-700 focus:border-violet-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Win Rate Saat Ini (%)</label>
+                        <input type="number" id="calc-wr" step="0.1" max="100" placeholder="Contoh: 54.5" class="w-full bg-slate-950 border border-slate-700 focus:border-violet-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Win Rate (%)</label>
+                        <input type="number" id="calc-target" step="0.1" max="99.9" placeholder="Contoh: 60" class="w-full bg-slate-950 border border-slate-700 focus:border-violet-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <button onclick="calculateWinRate()" class="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-extrabold text-sm transition-all shadow-lg">
+                    Hitung Win Streak
+                </button>
+
+                <div id="calc-result" class="hidden bg-slate-950 border border-violet-500/40 rounded-xl p-4 text-center">
+                    <div class="text-xs text-slate-400">Kamu memerlukan sekitar:</div>
+                    <div id="calc-wins-needed" class="text-2xl font-extrabold text-cyan-400 my-1">0 Kemenangan</div>
+                    <div class="text-xs text-slate-400">beruntun tanpa kalah untuk mencapai target WR.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: AKUN & SALDO SIMULASI ==================== -->
+    <div id="modal-account" class="hidden fixed inset-0 z-[75] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-white">Akun Saya (Simulasi)</h3>
+                <button onclick="closeModal('modal-account')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center text-white text-xl font-bold">G</div>
+                    <div>
+                        <div class="font-bold text-white">ikidstore Member</div>
+                        <div class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-crown mr-1"></i> Member VIP</div>
+                    </div>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                    <div class="text-xs text-slate-400">Saldo ikidPay</div>
+                    <div id="user-balance-modal" class="text-2xl font-extrabold text-emerald-400 mt-0.5">Rp 250.000</div>
+                </div>
+                <button onclick="topUpSimulatedBalance()" class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-400 font-bold text-sm transition-colors">
+                    + Tambah Saldo Simulasi Rp 100.000
+                      </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">ikidstore</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Platform top-up game dan produk digital (PPOB) terpercaya di Indonesia. Proses otomatis 24 jam, harga termurah, dan pembayaran lengkap.
+                    </p>
+                    <div class="text-xs text-slate-400 space-y-1">
+                        <div><i class="fa-regular fa-envelope text-cyan-400 mr-1.5"></i> support@ikidstore.com</div>
+                        <div><i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i> +62 812-3456-7890</div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Platform top-up game dan produk digital (PPOB) terpercaya di Indonesia. Proses otomatis 24 jam, harga termurah, dan pembayaran lengkap.
+                    </p>
+                    <div class="flex items-center gap-3 text-slate-400">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-500 hover:text-cyan-400 flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-500 hover:text-cyan-400 flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-500 hover:text-cyan-400 flex items-center justify-center transition-colors"><i class="fa-brands fa-discord"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-500 hover:text-cyan-400 flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Peta Situs -->
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-4">Peta Situs</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-400">
+                        <li><a href="#" onclick="switchView('home'); return false;" class="hover:text-cyan-400 transition-colors">Beranda</a></li>
+                        <li><a href="#" onclick="openTrackOrderModal(); return false;" class="hover:text-cyan-400 transition-colors">Cek Pesanan</a></li>
+                        <li><a href="#" onclick="openCalculatorModal(); return false;" class="hover:text-cyan-400 transition-colors">Kalkulator Win Rate MLBB</a></li>
+                        <li><a href="#promo-section" class="hover:text-cyan-400 transition-colors">Promo &amp; Flash Sale</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dukungan -->
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-4">Dukungan &amp; Legal</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Hubungi Kami (24/7)</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Syarat &amp; Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">FAQ / Tanya Jawab</a></li>
+                    </ul>
+                </div>
+
+                <!-- Metode Pembayaran -->
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-4">Pembayaran Resmi</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-slate-300">QRIS</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-blue-400">DANA</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-violet-400">OVO</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-emerald-400">GoPay</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-orange-400">ShopeePay</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-cyan-400">BCA VA</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-amber-400">Mandiri</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-rose-400">Indomaret</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-bold text-slate-300">Alfamart</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div>&copy; 2026 ikidstore. Seluruh hak cipta dilindungi.</div>
+                <div>Dibuat dengan <i class="fa-solid fa-heart text-rose-500 mx-0.5"></i> untuk Gamers Indonesia.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ---------- DATA: HERO SLIDES ----------
+        const HERO_SLIDES = [
+            {
+                badge: 'FLASH SALE SPESIAL',
+                title: 'Diskon Gila Diamond MLBB Hingga 25%!',
+                subtitle: 'Gunakan kode promo PROMO10 untuk tambahan diskon 10%. Proses otomatis 1-3 detik masuk!',
+                cta: 'Top-Up MLBB Sekarang',
+                gameId: 'mlbb',
+                gradient: 'from-cyan-950 via-blue-950 to-slate-950',
+                accent: 'text-cyan-400',
+                icon: 'fa-gem'
+            },
+            {
+                badge: 'EVENT GENSHIN IMPACT',
+                title: 'Bonus Double Genesis Crystal!',
+                subtitle: 'Wujudkan karakter bintang 5 impianmu dengan top-up Genesis Crystal legal & aman di ikidstore.',
+                cta: 'Top-Up Genshin Impact',
+                gameId: 'genshin',
+                gradient: 'from-violet-950 via-indigo-950 to-slate-950',
+                accent: 'text-violet-400',
+                icon: 'fa-wand-magic-sparkles'
+            },
+            {
+                badge: 'CASHBACK QRIS',
+                title: 'Bayar Pakai QRIS & E-Wallet Lebih Hemat!',
+                subtitle: 'Bebas biaya admin untuk QRIS & potongan langsung Rp 5.000 dengan kode HEMAT5K.',
+                cta: 'Cek Katalog Promo',
+                gameId: 'ff',
+                gradient: 'from-emerald-950 via-teal-950 to-slate-950',
+                accent: 'text-emerald-400',
+                icon: 'fa-qrcode'
+            }
+        ];
+
+        // ---------- DATA: CATEGORIES ----------
+        const CATEGORIES = ['Semua', 'Games', 'Voucher', 'PPOB/Pulsa'];
+
+        // ---------- DATA: GAMES & PRODUCTS ----------
+        const GAMES = [
+            {
+                id: 'mlbb',
+                name: 'Mobile Legends',
+                publisher: 'Moonton',
+                category: ['Semua', 'Games'],
+                badge: 'Promo',
+                currency: 'Diamonds',
+                icon: 'fa-shield-halved',
+                gradient: 'from-blue-600 to-cyan-500',
+                inputType: 'id_zone',
+                helper: 'Masukkan User ID dan Zone ID (angka di dalam kurung) di profil MLBB Anda.',
+                nominals: [
+                    { id: 'ml-86', name: '86 Diamonds', price: 19500, originalPrice: 23000, flash: true },
+                    { id: 'ml-172', name: '172 Diamonds', price: 38900, originalPrice: 45000, flash: false },
+                    { id: 'ml-257', name: '257 Diamonds', price: 57500, originalPrice: 66000, flash: false },
+                    { id: 'ml-344', name: '344 Diamonds', price: 76900, originalPrice: 88000, flash: true },
+                    { id: 'ml-706', name: '706 Diamonds', price: 154000, originalPrice: 175000, flash: false },
+                    { id: 'ml-wdp', name: 'Weekly Diamond Pass', price: 27500, originalPrice: 32000, flash: true }
+                ]
+            },
+            {
+                id: 'ff',
+                name: 'Free Fire',
+                publisher: 'Garena',
+                category: ['Semua', 'Games'],
+                badge: 'Instant',
+                currency: 'Diamonds',
+                icon: 'fa-fire-flame-curved',
+                gradient: 'from-orange-500 to-amber-500',
+                inputType: 'id_only',
+                helper: 'Masukkan Player ID Free Fire Anda yang tertera di profil bagian atas.',
+                nominals: [
+                    { id: 'ff-70', name: '70 Diamonds', price: 9500, originalPrice: 11000, flash: false },
+                    { id: 'ff-140', name: '140 Diamonds', price: 18500, originalPrice: 21000, flash: true },
+                    { id: 'ff-355', name: '355 Diamonds', price: 46500, originalPrice: 52000, flash: false },
+                    { id: 'ff-720', name: '720 Diamonds', price: 92000, originalPrice: 105000, flash: false },
+                    { id: 'ff-mem-w', name: 'Membership Mingguan', price: 28000, originalPrice: 32000, flash: true },
+                    { id: 'ff-mem-m', name: 'Membership Bulanan', price: 84000, originalPrice: 95000, flash:
+                    false }
+                ]
+            },
+            {
+                id: 'pubgm',
+                name: 'PUBG Mobile',
+                publisher: 'Tencent Games',
+                category: ['Semua', 'Games'],
+                badge: 'Instant',
+                currency: 'UC',
+                icon: 'fa-crosshairs',
+                gradient: 'from-amber-600 to-yellow-500',
+                inputType: 'id_only',
+                helper: 'Masukkan Character ID PUBG Mobile Anda (contoh: 5123456789).',
+                nominals: [
+                    { id: 'pubg-60', name: '60 UC', price: 14500, originalPrice: 16500, flash: false },
+                    { id: 'pubg-325', name: '325 UC', price: 72000, originalPrice: 80000, flash: true },
+                    { id: 'pubg-660', name: '660 UC', price: 142000, originalPrice: 160000, flash: false },
+                    { id: 'pubg-1800', name: '1800 UC', price: 355000, originalPrice: 390000, flash: false }
+                ]
+            },
+            {
+                id: 'genshin',
+                name: 'Genshin Impact',
+                publisher: 'HoYoverse',
+                category: ['Semua', 'Games'],
+                badge: 'Promo',
+                currency: 'Genesis Crystals',
+                icon: 'fa-wand-sparkles',
+                gradient: 'from-violet-600 to-indigo-500',
+                inputType: 'uid_server',
+                helper: 'Masukkan UID Genshin Impact dan pilih Server sesuai akun Anda.',
+                nominals: [
+                    { id: 'gi-welkin', name: 'Blessing of the Welkin Moon', price: 61500, originalPrice: 79000, flash: true },
+                    { id: 'gi-300', name: '300+30 Genesis Crystals', price: 62000, originalPrice: 75000, flash: false },
+                    { id: 'gi-980', name: '980+110 Genesis Crystals', price: 185000, originalPrice: 220000, flash: false },
+                    { id: 'gi-1980', name: '1980+260 Genesis Crystals', price: 389000, originalPrice: 440000, flash: false }
+                ]
+            },
+            {
+                id: 'valorant',
+                name: 'Valorant',
+                publisher: 'Riot Games',
+                category: ['Semua', 'Games'],
+                badge: 'Instant',
+                currency: 'Valorant Points',
+                icon: 'fa-v',
+                gradient: 'from-rose-600 to-red-500',
+                inputType: 'riot_id',
+                helper: 'Masukkan Riot ID lengkap beserta tagline (contoh: Player#ID1).',
+                nominals: [
+                    { id: 'val-475', name: '475 Points', price: 54000, originalPrice: 60000, flash: false },
+                    { id: 'val-1000', name: '1000 Points', price: 108000, originalPrice: 120000, flash: true },
+                    { id: 'val-2050', name: '2050 Points', price: 215000, originalPrice: 240000, flash: false },
+                    { id: 'val-3650', name: '3650 Points', price: 375000, originalPrice: 410000, flash: false }
+                ]
+            },
+            {
+                id: 'hok',
+                name: 'Honor of Kings',
+                publisher: 'Level Infinite',
+                category: ['Semua', 'Games'],
+                badge: 'Promo',
+                currency: 'Tokens',
+                icon: 'fa-crown',
+                gradient: 'from-emerald-600 to-cyan-500',
+                inputType: 'id_only',
+                helper: 'Masukkan Player ID (UID) Honor of Kings Anda.',
+                nominals: [
+                    { id: 'hok-80', name: '80 Tokens', price: 14900, originalPrice: 17000, flash: false },
+                    { id: 'hok-240', name: '240 Tokens', price: 44000, originalPrice: 50000, flash: true },
+                    { id: 'hok-400', name: '400 Tokens', price: 73000, originalPrice: 82000, flash: false },
+                    { id: 'hok-830', name: '830 Tokens', price: 145000, originalPrice: 165000, flash: false }
+                ]
+            },
+            {
+                id: 'steam',
+                name: 'Steam Wallet',
+                publisher: 'Valve',
+                category: ['Semua', 'Voucher'],
+                badge: 'Instant',
+                currency: 'Kode Voucher IDR',
+                icon: 'fa-steam',
+                gradient: 'from-sky-700 to-blue-800',
+                inputType: 'phone_only',
+                helper: 'Kode voucher Steam Wallet IDR akan dikirimkan langsung ke nomor/invoice Anda.',
+                nominals: [
+                    { id: 'stm-12', name: 'Steam Wallet Rp 12.000', price: 13500, originalPrice: 15000, flash: false },
+                    { id: 'stm-45', name: 'Steam Wallet Rp 45.000', price: 48500, originalPrice: 52000, flash: false },
+                    { id: 'stm-90', name: 'Steam Wallet Rp 90.000', price: 96000, originalPrice: 102000, flash: false },
+                    { id: 'stm-250', name: 'Steam Wallet Rp 250.000', price: 265000, originalPrice: 278000, flash: false }
+                ]
+            },
+            {
+                id: 'pulsa',
+                name: 'Pulsa Telkomsel / XL',
+                publisher: 'Operator Seluler',
+                category: ['Semua', 'PPOB/Pulsa'],
+                badge: 'Instant',
+                currency: 'Pulsa Reguler',
+                icon: 'fa-mobile-screen-button',
+                gradient: 'from-teal-600 to-emerald-600',
+                inputType: 'phone_only',
+                helper: 'Masukkan nomor HP tujuan (contoh: 081234567890).',
+                nominals: [
+                    { id: 'pls-10', name: 'Pulsa Rp 10.000', price: 10500, originalPrice: 12000, flash: false },
+                    { id: 'pls-25', name: 'Pulsa Rp 25.000', price: 25200, originalPrice: 27000, flash: false },
+                    { id: 'pls-50', name: 'Pulsa Rp 50.000', price: 49500, originalPrice: 52000, flash: true },
+                    { id: 'pls-100', name: 'Pulsa Rp 100.000', price: 98500, originalPrice: 102000, flash: false }
+                ]
+            },
+            {
+                id: 'pln',
+                name: 'Token PLN',
+                publisher: 'PLN Prabayar',
+                category: ['Semua', 'PPOB/Pulsa'],
+                badge: 'Instant',
+                currency: 'Token Listrik',
+                icon: 'fa-bolt',
+                gradient: 'from-yellow-500 to-amber-600',
+                inputType: 'id_only',
+                helper: 'Masukkan Nomor Meter / ID Pelanggan PLN Prabayar Anda.',
+                nominals: [
+                    { id: 'pln-20', name: 'Token PLN Rp 20.000', price: 21500, originalPrice: 23000, flash: false },
+                    { id: 'pln-50', name: 'Token PLN Rp 50.000', price: 51500, originalPrice: 53000, flash: false },
+                    { id: 'pln-100', name: 'Token PLN Rp 100.000', price: 101500, originalPrice: 103000, flash: false },
+                    { id: 'pln-200', name: 'Token PLN Rp 200.000', price: 201500, originalPrice: 203000, flash: false }
+                    ]
+            }
+        ];
+
+        // ---------- DATA: PAYMENT METHODS ----------
+        const PAYMENT_GROUPS = [
+            {
+                id: 'qris',
+                title: 'QRIS (Semua E-Wallet & M-Banking)',
+                icon: 'fa-qrcode',
+                methods: [
+                    { id: 'qris_all', name: 'QRIS Instant', fee: 0, badge: 'Gratis Admin', color: 'text-emerald-400' }
+                ]
+            },
+            {
+                id: 'ewallet',
+                title: 'E-Wallet',
+                icon: 'fa-wallet',
+                methods: [
+                    { id: 'dana', name: 'DANA', fee: 1000, badge: 'Otomatis', color: 'text-blue-400' },
+                    { id: 'ovo', name: 'OVO', fee: 1500, badge: 'Otomatis', color: 'text-violet-400' },
+                    { id: 'gopay', name: 'GoPay', fee: 1000, badge: 'Otomatis', color: 'text-emerald-400' },
+                    { id: 'shopeepay', name: 'ShopeePay', fee: 1500, badge: 'Otomatis', color: 'text-orange-400' }
+                ]
+            },
+            {
+                id: 'va',
+                title: 'Virtual Account (Transfer Bank)',
+                icon: 'fa-building-columns',
+                methods: [
+                    { id: 'bca_va', name: 'BCA Virtual Account', fee: 2500, badge: '24 Jam', color: 'text-cyan-400' },
+                    { id: 'mandiri_va', name: 'Mandiri Virtual Account', fee: 2500, badge: '24 Jam', color: 'text-amber-400' },
+                    { id: 'bri_va', name: 'BRI Virtual Account', fee: 2500, badge: '24 Jam', color: 'text-blue-400' },
+                    { id: 'bni_va', name: 'BNI Virtual Account', fee: 2500, badge: '24 Jam', color: 'text-orange-400' }
+                ]
+            },
+            {
+                id: 'retail',
+                title: 'Minimarket',
+                icon: 'fa-store',
+                methods: [
+                    { id: 'indomaret', name: 'Indomaret', fee: 3500, badge: 'Kasir', color: 'text-rose-400' },
+                    { id: 'alfamart', name: 'Alfamart', fee: 3500, badge: 'Kasir', color: 'text-blue-400' }
+                ]
+            }
+        ];
+
+        // ---------- STATE ----------
+        let currentSlide = 0;
+        let slideInterval;
+        let activeCategory = 'Semua';
+        let searchQuery = '';
+        let selectedGame = null;
+        let selectedNominal = null;
+        let selectedPayment = null;
+        let appliedPromo = null; // { code, type: 'percent'|'fixed', value }
+        let verifiedNickname = '';
+        let currentInvoice = null;
+        let invoiceTimerInterval = null;
+        let userBalance = parseInt(localStorage.getItem('ikidstore_balance') || '250000', 10);
+
+        // ---------- UTILS ----------
+        const formatRp = (num) => 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-slate-900 border-emerald-500/50 text-emerald-400',
+                error: 'bg-slate-900 border-rose-500/50 text-rose-400',
+                info: 'bg-slate-900 border-cyan-500/50 text-cyan-400'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
+            };
+            toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span class="text-xs sm:text-sm font-semibold text-white">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function copyText(text, successMsg = 'Berhasil disalin!') {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg, 'success');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            if (id === 'modal-invoice' && invoiceTimerInterval) {
+                clearInterval(invoiceTimerInterval);
+            }
+        }
+
+        function switchView(viewName) {
+            document.getElementById('view-home').classList.toggle('hidden', viewName !== 'home');
+            document.getElementById('view-order').classList.toggle('hidden', viewName !== 'order');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------- HERO SLIDER ----------
+        function renderHeroSlider() {
+            const slider = document.getElementById('hero-slider');
+            const dots = document.getElementById('slider-dots');
+
+            slider.innerHTML = HERO_SLIDES.map((slide, idx) => `
+                <div class="absolute inset-0 transition-all duration-700 ease-in-out ${idx === currentSlide ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 translate-x-8 pointer-events-none'} bg-gradient-to-br ${slide.gradient} flex items-center px-6 sm:px-12 md:px-16">
+                    <div class="max-w-xl space-y-3 sm:space-y-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] sm:text-xs font-extrabold tracking-wider uppercase ${slide.accent}">
+                            <i class="fa-solid ${slide.icon}"></i> ${slide.badge}
+                        </span>
+                        <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight">${slide.title}</h1>
+                        <p class="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed max-w-md">${slide.subtitle}</p>
+                        <div class="pt-2">
+                            <button onclick="openGameOrder('${slide.gameId}')" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition-all active:scale-95">
+                                ${slide.cta} <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex ml-auto items-center justify-center w-48 h-48 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm animate-float">
+                        <i class="fa-solid ${slide.icon} text-7xl ${slide.accent} drop-shadow-2xl"></i>
+                    </div>
+                </div>
+            `).join('');
+
+            dots.innerHTML = HERO_SLIDES.map((_, idx) => `
+                <button onclick="goToSlide(${idx})" class="h-2 rounded-full transition-all ${idx === currentSlide ? 'w-8 bg-cyan-400' : 'w-2 bg-white/30 hover:bg-white/60'}"></button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % HERO_SLIDES.length;
+            renderHeroSlider();
+        }
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+            renderHeroSlider();
+        }
+        function goToSlide(idx) {
+            currentSlide = idx;
+            renderHeroSlider();
+            resetSlideInterval();
+        }
+        function resetSlideInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // ---------- FLASH SALE ----------
+        function renderFlashSale() {
+            const items = [
+                { gameId: 'mlbb', title: 'MLBB 86 Diamonds', price: 19500, orig: 23000, icon: 'fa-gem', color: 'text-cyan-400' },
+                { gameId: 'mlbb', title: 'Weekly Diamond Pass', price: 27500, orig: 32000, icon: 'fa-ticket', color: 'text-violet-400' },
+                { gameId: 'genshin', title: 'Welkin Moon GI', price: 61500, orig: 79000, icon: 'fa-moon', color: 'text-amber-400' },
+                { gameId: 'ff', title: 'Free Fire 140 DM', price: 18500, orig: 21000, icon: 'fa-fire', color: 'text-orange-400' }
+            ];
+            document.getElementById('flash-sale-grid').innerHTML = items.map(it => {
+                const disc = Math.round((1 - it.price / it.orig) * 100);
+                return `
+                    <div onclick="openGameOrder('${it.gameId}')" class="cursor-pointer bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-4 transition-all group flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center ${it.color} text-lg shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${it.icon}"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs font-bold text-white truncate">${it.title}</div>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-sm font-extrabold text-cyan-400">${formatRp(it.price)}</span>
+                                <span class="text-[10px] font-bold bg-rose-500/20 text-rose-400 px-1.5 py-0.5 rounded">-${disc}%</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 line-through">${formatRp(it.orig)}</div>
+                            </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startFlashSaleTimer() {
+            let totalSec = 2 * 3600 + 45 * 60 + 18;
+            setInterval(() => {
+                if (totalSec <= 0) totalSec = 3 * 3600;
+                totalSec--;
+                const h = Math.floor(totalSec / 3600);
+                const m = Math.floor((totalSec % 3600) / 60);
+                const s = totalSec % 60;
+                document.getElementById('fs-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('fs-minutes').textContent = String(m).padStart(2, '0');
+                document.getElementById('fs-seconds').textContent = String(s).padStart(2, '0');
+            }, 1000);
+        }
+
+        // ---------- CATALOG & CATEGORIES ----------
+        function renderCategories() {
+            document.getElementById('category-tabs').innerHTML = CATEGORIES.map(cat => `
+                <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${activeCategory === cat ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20' : 'bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderGamesGrid();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            if (document.getElementById('view-home').classList.contains('hidden')) {
+                switchView('home');
+            }
+            renderGamesGrid();
+        }
+
+        function resetFilters() {
+            activeCategory = 'Semua';
+            searchQuery = '';
+            const gs = document.getElementById('global-search');
+            if (gs) gs.value = '';
+            renderCategories();
+            renderGamesGrid();
+        }
+
+        function renderGamesGrid() {
+            const filtered = GAMES.filter(g => {
+                const matchCat = g.category.includes(activeCategory);
+                const matchSearch = g.name.toLowerCase().includes(searchQuery) || g.publisher.toLowerCase().includes(searchQuery);
+                return searchQuery ? matchSearch : matchCat;
+            });
+
+            const grid = document.getElementById('games-grid');
+            const empty = document.getElementById('empty-search');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(game => `
+                <div onclick="openGameOrder('${game.id}')" class="game-card cursor-pointer relative bg-slate-900 border border-slate-800 hover:border-cyan-500/60 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-lg group">
+                    <div class="game-card-glow opacity-0 transition-opacity duration-300 absolute inset-0 bg-gradient-to-t from-cyan-500/10 to-transparent pointer-events-none"></div>
+                    <div class="relative h-32 sm:h-36 bg-gradient-to-br ${game.gradient} flex items-center justify-center overflow-hidden">
+                        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${game.badge === 'Promo' ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-slate-950'} shadow">
+                            ${game.badge}
+                        </span>
+                        <i class="fa-solid ${game.icon} text-5xl sm:text-6xl text-white/90 group-hover:scale-110 transition-transform duration-300 drop-shadow-xl"></i>
+                    </div>
+                    <div class="p-3.5 sm:p-4 relative z-10">
+                        <h3 class="font-extrabold text-sm sm:text-base text-white truncate">${game.name}</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">${game.publisher}</p>
+                        <div class="mt-3 flex items-center justify-between text-[11px] font-semibold text-cyan-400">
+                            <span>Top-Up Sekarang</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---------- ORDER VIEW LOGIC ----------
+        function openGameOrder(gameId) {
+            selectedGame = GAMES.find(g => g.id === gameId);
+            if (!selectedGame) return;
+
+            selectedNominal = null;
+            selectedPayment = PAYMENT_GROUPS[0].methods[0]; // Default QRIS
+            appliedPromo = null;
+            verifiedNickname = '';
+
+            // Populate Game Header Info
+            document.getElementById('order-game-title').textContent = selectedGame.name;
+            document.getElementById('order-game-publisher').textContent = selectedGame.publisher;
+            document.getElementById('order-game-badge').textContent = selectedGame.badge;
+            document.getElementById('order-currency-label').textContent = selectedGame.currency;
+            document.getElementById('account-helper').innerHTML = `<i class="fa-solid fa-circle-info text-cyan-400 mr-1"></i> ${selectedGame.helper}`;
+            document.getElementById('order-game-banner').className = `h-36 bg-gradient-to-br ${selectedGame.gradient} relative p-5 flex items-end`;
+            document.getElementById('order-game-icon').innerHTML = `<i class="fa-solid ${selectedGame.icon}"></i>`;
+            document.getElementById('nickname-result').classList.add('hidden');
+            document.getElementById('promo-input').value = '';
+            document.getElementById('promo-message').classList.add('hidden');
+
+            // Render Account Inputs
+            const inputContainer = document.getElementById('account-inputs-container');
+            if (selectedGame.inputType === 'id_zone') {
+                inputContainer.innerHTML = `
+                    <input type="text" id="input-userid" placeholder="Masukkan User ID" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                    <input type="text" id="input-zoneid" placeholder="Zone ID (cth: 2145)" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                `;
+                } else if (selectedGame.inputType === 'uid_server') {
+                inputContainer.innerHTML = `
+                    <input type="text" id="input-userid" placeholder="Masukkan UID (cth: 812345678)" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                    <select id="input-zoneid" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        <option value="Asia">Server Asia</option>
+                        <option value="America">Server America</option>
+                        <option value="Europe">Server Europe</option>
+                        <option value="TW, HK, MO">Server TW, HK, MO</option>
+                    </select>
+                `;
+            } else if (selectedGame.inputType === 'riot_id') {
+                inputContainer.innerHTML = `
+                    <input type="text" id="input-userid" placeholder="Riot ID (cth: Radiant#ID1)" class="sm:col-span-2 w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                `;
+            } else if (selectedGame.inputType === 'phone_only') {
+                inputContainer.innerHTML = `
+                    <input type="text" id="input-userid" placeholder="Nomor HP Penerima Voucher" class="sm:col-span-2 w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                `;
+            } else {
+                inputContainer.innerHTML = `
+                    <input type="text" id="input-userid" placeholder="Masukkan Player ID" class="sm:col-span-2 w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                `;
+            }
+
+            renderNominals();
+            renderPaymentMethods();
+            updateCheckoutBar();
+            switchView('order');
+        }
+
+        function checkNickname() {
+            const uid = document.getElementById('input-userid')?.value.trim();
+            if (!uid) {
+                showToast('Masukkan User ID terlebih dahulu!', 'error');
+                return;
+            }
+            const btn = document.getElementById('btn-check-nick');
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengecek...`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const randomNicks = ['ShadowSlayer_ID', 'GarudaPro99', 'NusantaraKing', 'KuroKaze', 'ValkyrieX', 'SniperLokal', 'ZetsuGaming'];
+                verifiedNickname = randomNicks[Math.floor(Math.random() * randomNicks.length)] + '_' + uid.slice(-2);
+                document.getElementById('nickname-text').textContent = verifiedNickname;
+                document.getElementById('nickname-result').classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-user-check"></i> Cek Nickname`;
+                btn.disabled = false;
+                showToast(`Akun ditemukan: ${verifiedNickname}`, 'success');
+            }, 600);
+        }
+
+        function renderNominals() {
+            document.getElementById('nominals-grid').innerHTML = selectedGame.nominals.map(item => {
+                const isSelected = selectedNominal && selectedNominal.id === item.id;
+                return `
+                    <button onclick="selectNominal('${item.id}')" class="relative text-left p-3.5 sm:p-4 rounded-xl border transition-all ${isSelected ? 'bg-cyan-500/15 border-cyan-400 ring-2 ring-cyan-500/20' : 'bg-slate-950/70 border-slate-800 hover:border-slate-600'}">
+                        ${item.flash ? `<span class="absolute -top-2 right-2 px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[9px] font-extrabold uppercase">Flash</span>` : ''}
+                        <div class="text-xs sm:text-sm font-extrabold text-white leading-snug">${item.name}</div>
+                        <div class="text-sm font-extrabold text-cyan-400 mt-1.5">${formatRp(item.price)}</div>
+                        ${item.originalPrice ? `<div class="text-[11px] text-slate-500 line-through">${formatRp(item.originalPrice)}</div>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectNominal(itemId) {
+            selectedNominal = selectedGame.nominals.find(n => n.id === itemId);
+            renderNominals();
+            updateCheckoutBar();
+        }
+
+        function renderPaymentMethods() {
+            document.getElementById('payment-methods-accordion').innerHTML = PAYMENT_GROUPS.map((group, gIdx) => `
+                <div class="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/60">
+                    <button onclick="toggleAccordion('acc-${group.id}')" class="w-full px-4 py-3 flex items-center justify-between text-left bg-slate-900/80 hover:bg-slate-800/80 transition-colors">
+                        <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                            <i class="fa-solid ${group.icon} text-cyan-400 w-5"></i> ${group.title}
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                    </button>
+                    <div id="acc-${group.id}" class="${gIdx === 0 || gIdx === 1 ? '' : 'hidden'} p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${group.methods.map(m => {
+                            const isSel = selectedPayment && selectedPayment.id === m.id;
+                            const totalWithFee = selectedNominal ? selectedNominal.price + m.fee : 0;
+                            return `
+                                <button onclick="selectPayment('${m.id}')" class="text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${isSel ? 'bg-cyan-500/15 border-cyan-400' : 'bg-slate-900 border-slate-800 hover:border-slate-600'}">
+                                    <div>
+                                        <div class="text-xs font-extrabold ${m.color}">${m.name}</div>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">${m.fee === 0 ? 'Bebas Biaya Admin' : 'Biaya: ' + formatRp(m.fee)}</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs font-bold text-white">${selectedNominal ? formatRp(totalWithFee) : m.badge}</div>
+                                         </div>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccordion(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        function selectPayment(methodId) {
+            for (const g of PAYMENT_GROUPS) {
+                const found = g.methods.find(m => m.id === methodId);
+                if (found) {
+                    selectedPayment = found;
+                    break;
+                }
+            }
+            renderPaymentMethods();
+            updateCheckoutBar();
+        }
+
+        function applyQuickPromo(code) {
+            document.getElementById('promo-input').value = code;
+            applyPromoCode();
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            const msg = document.getElementById('promo-message');
+            msg.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+
+            if (code === 'PROMO10') {
+                appliedPromo = { code: 'PROMO10', type: 'percent', value: 10 };
+                msg.textContent = '✓ Kode PROMO10 berhasil! Diskon 10% diterapkan.';
+                msg.classList.add('text-emerald-400');
+                showToast('Kode promo PROMO10 berhasil digunakan!', 'success');
+            } else if (code === 'HEMAT5K') {
+                appliedPromo = { code: 'HEMAT5K', type: 'fixed', value: 5000 };
+                msg.textContent = '✓ Kode HEMAT5K berhasil! Potongan Rp 5.000 diterapkan.';
+                msg.classList.add('text-emerald-400');
+                showToast('Kode promo HEMAT5K berhasil digunakan!', 'success');
+            } else {
+                appliedPromo = null;
+                msg.textContent = '✕ Kode promo tidak valid atau sudah kadaluarsa.';
+                msg.classList.add('text-rose-400');
+                showToast('Kode promo tidak valid!', 'error');
+            }
+            updateCheckoutBar();
+        }
+
+        function calculateTotals() {
+            const subtotal = selectedNominal ? selectedNominal.price : 0;
+            const fee = (selectedNominal && selectedPayment) ? selectedPayment.fee : 0;
+            let discount = 0;
+            if (selectedNominal && appliedPromo) {
+                if (appliedPromo.type === 'percent') {
+                    discount = Math.round(subtotal * (appliedPromo.value / 100));
+                } else {
+                    discount = Math.min(subtotal, appliedPromo.value);
+                }
+            }
+            const total = Math.max(0, subtotal + fee - discount);
+            return { subtotal, fee, discount, total };
+        }
+
+        function updateCheckoutBar() {
+            const summary = document.getElementById('checkout-item-summary');
+            const priceEl = document.getElementById('checkout-total-price');
+            const discBadge = document.getElementById('checkout-discount-badge');
+
+            if (!selectedNominal) {
+                summary.textContent = 'Belum ada item dipilih';
+                priceEl.textContent = 'Rp 0';
+                discBadge.classList.add('hidden');
+                return;
+            }
+
+            const { total, discount } = calculateTotals();
+            summary.textContent = `${selectedNominal.name} • ${selectedPayment ? selectedPayment.name : 'Pilih Pembayaran'}`;
+            priceEl.textContent = formatRp(total);
+            if (discount > 0) {
+                discBadge.textContent = `Hemat ${formatRp(discount)}`;
+                discBadge.classList.remove('hidden');
+            } else {
+                discBadge.classList.add('hidden');
+            }
+        }
+
+        // ---------- CONFIRM & INVOICE ----------
+        function openConfirmModal() {
+            const uid = document.getElementById('input-userid')?.value.trim();
+            const zone = document.getElementById('input-zoneid')?.value.trim();
+            const wa = document.getElementById('contact-wa')?.value.trim();
+
+            if (!uid) {
+                showToast('Harap isi Data Akun / User ID terlebih dahulu!', 'error');
+                document.getElementById('input-userid')?.focus();
+                return;
+            }
+            if (!selectedNominal) {
+                showToast('Harap pilih nominal top-up!', 'error');
+                return;
+            }
+            if (!selectedPayment) {
+                showToast('Harap pilih metode pembayaran!', 'error');
+                return;
+            }
+            if (!wa) {
+                showToast('Harap masukkan nomor WhatsApp untuk bukti transaksi!', 'error');
+                document.getElementById('contact-wa')?.focus();
+                return;
+            }
+
+            const { subtotal, fee, discount, total } = calculateTotals();
+            const accountStr = zone ? `${uid} (${zone})` : uid;
+
+            document.getElementById('conf-game').textContent = selectedGame.name;
+            document.getElementById('conf-account').textContent = accountStr;
+            document.getElementById('conf-nick').textContent = verifiedNickname || '(Otomatis Diverifikasi)';
+            document.getElementById('conf-item').textContent = selectedNominal.name;
+            document.getElementById('conf-payment').textContent = selectedPayment.name;
+            document.getElementById('conf-subtotal').textContent = formatRp(subtotal);
+            document.getElementById('conf-fee').textContent = fee === 0 ? 'Gratis' : formatRp(fee);
+            document.getElementById('conf-total').textContent = formatRp(total);
+
+            const discRow = document.getElementById('conf-discount-row');
+            if (discount > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('conf-discount').textContent = '-' + formatRp(discount);
+            } else {
+                discRow.classList.add('hidden');
+            }
+
+            openModal('modal-confirm');
+        }
+
+        function createOrderInvoice() {
+            closeModal('modal-confirm');
+
+            const uid = document.getElementById('input-userid').value.trim();
+            const zone = document.getElementById('input-zoneid')?.value.trim();
+            const accountStr = zone ? `${uid} (${zone})` : uid;
+            const { total } = calculateTotals();
+
+            const rand = Math.floor(100000 + Math.random() * 900000);
+            const invNumber = `IKID-${rand}`;
+            const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+
+            const order = {
+                invoice: invNumber,
+                game: selectedGame.name,
+                item: selectedNominal.name,
+                account: accountStr,
+                payment: selectedPayment.name,
+                paymentId: selectedPayment.id,
+                total: total,
+                status: 'MENUNGGU PEMBAYARAN',
+                date: nowStr,
+                vaNumber: '8801' + Math.floor(10000000 + Math.random() * 90000000)
+            };
+
+            const history = JSON.parse(localStorage.getItem('ikidstore_orders') || '[]');
+            history.unshift(order);
+            localStorage.setItem('ikidstore_orders', JSON.stringify(history));
+
+            showInvoiceModal(order);
+            showToast('Invoice berhasil dibuat! Silakan selesaikan pembayaran.', 'info');
+        }
+
+        function showInvoiceModal(order) {
+            currentInvoice = order;
+            document.getElementById('inv-number').textContent = order.invoice;
+            document.getElementById('inv-method-name').textContent = order.payment;
+            document.getElementById('inv-total-amount').textContent = formatRp(order.total);
+            document.getElementById('inv-detail-game').textContent = order.game;
+            document.getElementById('inv-detail-item').textContent = order.item;
+            document.getElementById('inv-detail-account').textContent = order.account;
+            document.getElementById('inv-detail-date').textContent = order.date;
+            document.getElementById('inv-va-number').textContent = order.vaNumber;
+
+            const isQris = order.paymentId === 'qris_all' || order.payment.toLowerCase().includes('qris');
+            document.getElementById('inv-qris-visual').classList.toggle('hidden', !isQris);
+            document.getElementById('inv-va-visual').classList.toggle('hidden', isQris);
+
+            updateInvoiceStatusUI(order.status);
+
+            if (invoiceTimerInterval) clearInterval(invoiceTimerInterval);
+            if (order.status !== 'SUKSES') {
+                let secLeft = 15 * 60;
+                const timerEl = document.getElementById('inv-timer-box');
+                timerEl.classList.remove('hidden');
+                invoiceTimerInterval = setInterval(() => {
+                    secLeft--;
+                    if (secLeft <= 0) clearInterval(invoiceTimerInterval);
+                    const m = Math.floor(secLeft / 60);
+                    const s = secLeft % 60;
+                    timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                    }
+
+            openModal('modal-invoice');
+        }
+
+        function updateInvoiceStatusUI(status) {
+            const banner = document.getElementById('inv-status-banner');
+            const icon = document.getElementById('inv-status-icon');
+            const title = document.getElementById('inv-status-title');
+            const sub = document.getElementById('inv-status-sub');
+            const timerBox = document.getElementById('inv-timer-box');
+            const payBtn = document.getElementById('btn-simulate-pay');
+            const payBox = document.getElementById('inv-payment-box');
+
+            if (status === 'SUKSES') {
+                banner.className = 'rounded-xl p-4 border flex items-center justify-between gap-3 bg-emerald-500/10 border-emerald-500/30';
+                icon.className = 'w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg shrink-0';
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                title.className = 'font-extrabold text-emerald-400 text-sm';
+                title.textContent = 'TRANSAKSI SUKSES';
+                sub.textContent = 'Item telah berhasil dikirim ke akun game Anda!';
+                timerBox.classList.add('hidden');
+                payBtn.classList.add('hidden');
+                payBox.classList.add('hidden');
+            } else {
+                banner.className = 'rounded-xl p-4 border flex items-center justify-between gap-3 bg-amber-500/10 border-amber-500/30';
+                icon.className = 'w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg shrink-0';
+                icon.innerHTML = '<i class="fa-solid fa-clock"></i>';
+                title.className = 'font-extrabold text-amber-400 text-sm';
+                title.textContent = 'MENUNGGU PEMBAYARAN';
+                sub.textContent = 'Selesaikan pembayaran sebelum waktu habis.';
+                timerBox.classList.remove('hidden');
+                payBtn.classList.remove('hidden');
+                payBox.classList.remove('hidden');
+            }
+        }
+
+        function simulatePaymentSuccess() {
+            if (!currentInvoice) return;
+            currentInvoice.status = 'SUKSES';
+            const history = JSON.parse(localStorage.getItem('ikidstore_orders') || '[]');
+            const idx = history.findIndex(o => o.invoice === currentInvoice.invoice);
+            if (idx !== -1) {
+                history[idx].status = 'SUKSES';
+                localStorage.setItem('ikidstore_orders', JSON.stringify(history));
+            }
+            if (invoiceTimerInterval) clearInterval(invoiceTimerInterval);
+            updateInvoiceStatusUI('SUKSES');
+            showToast('Pembayaran berhasil dikonfirmasi! Status: LUNAS/SUKSES.', 'success');
+        }
+
+        // ---------- TRACK ORDER ----------
+        function openTrackOrderModal() {
+            renderOrderHistory();
+            openModal('modal-track');
+        }
+
+        function renderOrderHistory(filterInv = '') {
+            const history = JSON.parse(localStorage.getItem('ikidstore_orders') || '[]');
+            const filtered = filterInv ? history.filter(o => o.invoice.toLowerCase().includes(filterInv.toLowerCase())) : history;
+            const container = document.getElementById('order-history-list');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-slate-950/60 border border-slate-800 rounded-xl">Belum ada riwayat transaksi yang ditemukan.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(o => `
+                <div onclick='openInvoiceFromHistory("${o.invoice}")' class="cursor-pointer bg-slate-950/80 hover:bg-slate-800/80 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3 transition-colors">
+                    <div class="min-w-0">
+                        <div class="font-mono text-xs font-bold text-cyan-400">${o.invoice}</div>
+                        <div class="text-sm font-bold text-white truncate mt-0.5">${o.game} - ${o.item}</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">${o.date} • ${formatRp(o.total)}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase shrink-0 ${o.status === 'SUKSES' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'}">
+                        ${o.status === 'SUKSES' ? 'SUKSES' : 'PENDING'}
+                    </span>
+                </div>
+                 `).join('');
+        }
+
+        function searchOrderByInvoice() {
+            const q = document.getElementById('track-input').value.trim();
+            renderOrderHistory(q);
+        }
+
+        function openInvoiceFromHistory(inv) {
+            const history = JSON.parse(localStorage.getItem('ikidstore_orders') || '[]');
+            const order = history.find(o => o.invoice === inv);
+            if (order) {
+                closeModal('modal-track');
+                showInvoiceModal(order);
+            }
+        }
+
+        // ---------- CALCULATOR MLBB ----------
+        function openCalculatorModal() {
+            document.getElementById('calc-result').classList.add('hidden');
+            openModal('modal-calc');
+        }
+
+        function calculateWinRate() {
+            const total = parseFloat(document.getElementById('calc-total').value);
+            const currentWr = parseFloat(document.getElementById('calc-wr').value);
+            const targetWr = parseFloat(document.getElementById('calc-target').value);
+
+            if (isNaN(total) || isNaN(currentWr) || isNaN(targetWr) || total <= 0) {
+                showToast('Masukkan angka yang valid pada semua kolom!', 'error');
+                return;
+            }
+            if (targetWr <= currentWr) {
+                showToast('Target WR harus lebih besar dari WR saat ini!', 'error');
+                return;
+            }
+            if (targetWr >= 100) {
+                showToast('Target WR tidak boleh 100% atau lebih!', 'error');
+                return;
+            }
+
+            const currentWins = total * (currentWr / 100);
+            const currentLosses = total - currentWins;
+            const winsNeeded = Math.ceil((targetWr * total - 100 * currentWins) / (100 - targetWr));
+
+            document.getElementById('calc-wins-needed').textContent = `${winsNeeded > 0 ? winsNeeded : 0} Kemenangan`;
+            document.getElementById('calc-result').classList.remove('hidden');
+        }
+
+        // ---------- ACCOUNT & BALANCE ----------
+        function updateBalanceUI() {
+            document.getElementById('user-balance-nav').textContent = formatRp(userBalance);
+            document.getElementById('user-balance-modal').textContent = formatRp(userBalance);
+        }
+
+        function openAccountModal() {
+            updateBalanceUI();
+            openModal('modal-account');
+        }
+
+        function topUpSimulatedBalance() {
+            userBalance += 100000;
+            localStorage.setItem('ikidstore_balance', userBalance);
+            updateBalanceUI();
+            showToast('Saldo simulasi berhasil ditambah Rp 100.000!', 'success');
+        }
+
+        // ---------- INIT ----------
+        window.onload = function() {
+            updateBalanceUI();
+            renderHeroSlider();
+            resetSlideInterval();
+            renderFlashSale();
+            startFlashSaleTimer();
+            renderCategories();
+            renderGamesGrid();
+        };
+    </script>
+</body>
+</html>
